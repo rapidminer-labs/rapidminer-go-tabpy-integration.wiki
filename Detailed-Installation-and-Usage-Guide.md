@@ -94,11 +94,11 @@ label = ''
 
 5) Modify TrainControllerTemplate.py
 
-        *You will modify this file only if you plan to train a model using RapidMiner go engine and want to provide advanced settings, but use default system settings.*
-        
-        a.   Rename the file according to the project, e.g TrainingChurn.py or TrainingPredictiveMaintenace.py
-        
-        b.   Change the following variables in the code based on your setup
+    *You will modify this file only if you plan to train a model using RapidMiner go engine and want to provide advanced settings, but use default system settings.*
+    
+    a.   Rename the file according to the project, e.g TrainingChurn.py or TrainingPredictiveMaintenace.py
+    
+    b.   Change the following variables in the code based on your setup
 
 ```python
 
@@ -110,7 +110,7 @@ go_password =  'password here'
 
 #values to be changed based on data values
 label = 'targetColumnName'
-#cost_matrix =[[1,1],[1,1]]
+cost_matrix =[[1,1],[1,1]]
 high_value = 'Yes'
 low_value = 'No'
 selection_criteria = ''
