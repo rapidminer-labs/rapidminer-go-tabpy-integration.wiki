@@ -21,7 +21,7 @@ The common steps for using the solution are as below, followed by examples of in
    If this is successful now you should be able to start using the functions from Tableau Studio and Tableau Data Prep.    
 Now that you have necessary functions installed on TabPy Server. You can start using them in a analysis or a flow by using these steps
 
-###Tableau Prep
+### Tableau Prep
 From this github project, either clone the project and download a complete zip file or you can download individual files as mentioned here.
 
 1. Download the following controller template files from this project. Depending on what you are trying to do, you may not need all of the following methods
@@ -46,9 +46,9 @@ From this github project, either clone the project and download a complete zip f
 
     *You will modify this file only if you plan to train a model using go engine and do not want to provide advanced settings, but use default system settings.*
     
-    a.  Rename the file according to the project, e.g QuickTrainingChurn.py or QuickTrainingPredictiveMaintenace.py
-    
-    b.  Change the following variables in the code based on your setup
+a.  Rename the file according to the project, e.g QuickTrainingChurn.py or QuickTrainingPredictiveMaintenace.py
+
+b.  Change the following variables in the code based on your setup
     
 ```python
 
