@@ -12,7 +12,7 @@ pip install rapidminer-go-python
 ### Tableau Prep
 Either clone the project or  download a complete zip file or you can download individual files as necessary
 
-3) Download necessary deployment code from this project under TabPyCommon Files
+3) Download necessary deployment code from this project under TabPyTemplate Folder
 
 4) Explore example that is in this project in examples folder /Tableau Prep/examples
 

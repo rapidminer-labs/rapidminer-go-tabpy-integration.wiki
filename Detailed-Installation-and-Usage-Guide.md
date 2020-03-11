@@ -105,22 +105,27 @@ label = ''
 # Change the following values
 tabpy_serverurl = 'http://localhost:9004/'
 go_url = 'https://go.rapidminer.com'
-go_username = 'username here'
-go_password =  'password here'
+go_username = ''
+go_password = ''
 
-#values to be changed based on data values
-label = 'targetColumnName'
-cost_matrix =[[1,1],[1,1]]
+#values to be changed based on data
+label = 'Survived'
+cost_matrix =[[1,-1],[-1,1]]
 high_value = 'Yes'
 low_value = 'No'
-selection_criteria = ''
-should_deploy = true
+#### possible values 
+selection_criteria = 'performance_accuracy'
+max_min_crietria_selector = 'max' #or 'min'
+should_deploy = True
+platform = 'tabprep'
+
 ```
 
 
 4) Using in workflow
 
     a. Scripts node are basically configured now to  the above controller files.
+        When using 
     
     b. Point the script node to the appropriate Controller file with updated values
     
