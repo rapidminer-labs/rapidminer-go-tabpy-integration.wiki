@@ -110,6 +110,7 @@ go_password = ''
 
 #values to be changed based on data
 label = 'Survived'
+file_name = 'Titanic'
 cost_matrix =[[1,-1],[-1,1]]
 high_value = 'Yes'
 low_value = 'No'
