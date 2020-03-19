@@ -31,7 +31,7 @@ Start your tabpy server in order to perform the Prediction process
  tabclient = Client(tabpy_serverurl)
  # dataframe to json
  input_data = json.loads(data.to_json(orient='records'))
- returnResult = tabclient.query('RapidMiner_Train', go_url, go_username, go_password, file_name, input_data, label,cost_matrix,high_value,low_value,selection_criteria, max_min_crietria_selector, platform)
+ returnResult = tabclient.query('RapidMiner_Train', go_url, go_username, go_password, analysis_name, input_data, label,cost_matrix,high_value,low_value,selection_criteria, max_min_crietria_selector, platform)
  
 ``` 
  
@@ -42,7 +42,7 @@ Start your tabpy server in order to perform the Prediction process
  ```python
   responseJSON = training_data.to_json(orient='records')
   input_data = json.loads(responseJSON)
-  returnResult = tabclient.query('Rapidminer_Quick_Training', go_url, go_username, go_password, file_name, input_data, label,selection_criteria,max_min_crietria_selector,'tabprep')
+  returnResult = tabclient.query('Rapidminer_Quick_Training', go_url, go_username, go_password, analysis_name, input_data, label,selection_criteria,max_min_crietria_selector,'tabprep')
  ```
  The 'Rapidminer_Quick_Training' mentioned in the python script above is a deployed function in tabpy server that is mentioned in the Tableau Template folder under TableauDeploy.py file.
 
@@ -108,7 +108,7 @@ Start your tabpy server and connect your Tableau Studio with the tabpy server in
 ```python
  trainJsonConversion = traindataframe.to_json(orient='records')
  trainJsonValue = json.loads(trainJsonConversion)
- trainLableList = tabclient.query('RapidMiner_Train', go_url, go_username, go_password, file_name, trainJsonValue, label,cost_matrix,high_value,low_value,selection_criteria, max_min_crietria_selector, platform)
+ trainLableList = tabclient.query('RapidMiner_Train', go_url, go_username, go_password, analysis_name, trainJsonValue, label,cost_matrix,high_value,low_value,selection_criteria, max_min_crietria_selector, platform)
 ``` 
  
 The 'RapidMiner_Train' mentioned in the python script above is a deployed function in the tabpy server, which is mentioned in the Tableau Template folder under TableauDeploy.py file.
@@ -118,7 +118,7 @@ The training can be also done in a quicker way where the Rapidminer GO server ta
 ```python
  responseJSON = training_data.to_json(orient='records')
  input_data = json.loads(responseJSON)
- returnResult = tabclient.query('Rapidminer_Quick_Training', go_url, go_username, go_password, file_name, input_data, label,selection_criteria,max_min_crietria_selector,'tabprep')
+ returnResult = tabclient.query('Rapidminer_Quick_Training', go_url, go_username, go_password, analysis_name, input_data, label,selection_criteria,max_min_crietria_selector,'tabprep')
 ```
 The 'Rapidminer_Quick_Training' mentioned in the python script above is a deployed function in the tabpy server, which is mentioned in the Tableau Template folder under TableauDeploy.py file.
 
@@ -140,7 +140,7 @@ The 'Rapidminer_Quick_Training' mentioned in the python script above is a deploy
  
  Quick Train function in TabpyDeploy.py 
 ```python
-def rapidminer_quick_training(go_url, gouser, gopassword, file_name, input_data, label,selection_criteria,max_min_crietria_selector, platform):
+def rapidminer_quick_training(go_url, gouser, gopassword, analysis_name, input_data, label,selection_criteria,max_min_crietria_selector, platform):
    from rapidminer_go_python import rapidminergoclient as amw
 
    # To get the AMW instance
@@ -148,7 +148,7 @@ def rapidminer_quick_training(go_url, gouser, gopassword, file_name, input_data,
 
    data = client.convert_json_to_dataframe(input_data)
 
-   trainingResult = client.quick_automodel(input_data,label,AUTODEPLOY,selection_criteria,max_min_crietria_selector, file_name)
+   trainingResult = client.quick_automodel(input_data,label,AUTODEPLOY,selection_criteria,max_min_crietria_selector, analysis_name)
 ```
 Deploy script in TabpyDeploy.py
 ```python
